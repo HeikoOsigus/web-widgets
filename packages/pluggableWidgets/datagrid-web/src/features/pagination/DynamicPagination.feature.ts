@@ -1,15 +1,28 @@
-import { ComputedAtom, disposeBatch, SetupComponent, SetupComponentHost } from "@mendix/widget-plugin-mobx-kit/main";
+import {
+    ComputedAtom,
+    disposeBatch,
+    SetupComponent,
+    SetupComponentHost,
+    DerivedPropsGate
+} from "@mendix/widget-plugin-mobx-kit/main";
 import { autorun, reaction } from "mobx";
+import { Big } from "big.js";
+import { MainGateProps } from "../../../typings/MainGateProps";
 import { GridPageControl } from "./GridPageControl";
+import { PaginationConfig } from "./pagination.config";
 
 export class DynamicPaginationFeature implements SetupComponent {
     id = "DynamicPaginationFeature";
     constructor(
         host: SetupComponentHost,
-        private config: { dynamicPageSizeEnabled: boolean; dynamicPageEnabled: boolean },
+        private config: PaginationConfig,
         private dynamicPage: ComputedAtom<number>,
         private dynamicPageSize: ComputedAtom<number>,
         private totalCount: ComputedAtom<number>,
+        private currentPage: ComputedAtom<number>,
+        private pageSize: ComputedAtom<number>,
+        private limit: ComputedAtom<number>,
+        private gate: DerivedPropsGate<MainGateProps>,
         private service: GridPageControl
     ) {
         host.add(this);
@@ -18,6 +31,7 @@ export class DynamicPaginationFeature implements SetupComponent {
     setup(): () => void {
         const [add, disposeAll] = disposeBatch();
 
+        // inbound reactions (prop -> service)
         if (this.config.dynamicPageSizeEnabled) {
             add(
                 reaction(
@@ -48,6 +62,41 @@ export class DynamicPaginationFeature implements SetupComponent {
                 })
             );
         }
+
+        // outbound autoruns (service/query state -> props)
+        add(
+            autorun(() => {
+                const attr = this.gate.props.dynamicPage;
+                if (!attr || attr.readOnly) return;
+                const val = this.currentPage.get();
+                const pageValue = this.config.isLimitBased ? val : val + 1;
+                attr.setValue(new Big(pageValue));
+            })
+        );
+
+        add(
+            autorun(() => {
+                const attr = this.gate.props.dynamicPageSize;
+                if (!attr || attr.readOnly) return;
+                attr.setValue(new Big(this.pageSize.get()));
+            })
+        );
+
+        add(
+            autorun(() => {
+                const attr = this.gate.props.totalCountValue;
+                if (!attr || attr.readOnly) return;
+                attr.setValue(new Big(this.totalCount.get()));
+            })
+        );
+
+        add(
+            autorun(() => {
+                const attr = this.gate.props.loadedRowsValue;
+                if (!attr || attr.readOnly) return;
+                attr.setValue(new Big(this.limit.get()));
+            })
+        );
 
         return disposeAll;
     }

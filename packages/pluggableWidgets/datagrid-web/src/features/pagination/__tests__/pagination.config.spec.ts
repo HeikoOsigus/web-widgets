@@ -1,5 +1,5 @@
-import { requestTotalCount, dynamicPageEnabled, dynamicPageSizeEnabled } from "../pagination.config";
-import { MainGateProps } from "../../../typings/MainGateProps";
+import { MainGateProps } from "../../../../typings/MainGateProps";
+import { dynamicPageEnabled, dynamicPageSizeEnabled, requestTotalCount } from "../pagination.config";
 
 function makeProps(overrides: Partial<MainGateProps> = {}): MainGateProps {
     // minimal set required by config functions
@@ -16,7 +16,7 @@ function makeProps(overrides: Partial<MainGateProps> = {}): MainGateProps {
         columns: [],
         filtersPlaceholder: {} as any,
         ...overrides
-    } as unknown as MainGateProps;
+    } as MainGateProps;
 }
 
 describe("pagination.config helpers", () => {

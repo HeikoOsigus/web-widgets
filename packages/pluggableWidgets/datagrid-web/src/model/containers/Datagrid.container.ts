@@ -66,6 +66,10 @@ injected(
     DG.dynamicPage,
     DG.dynamicPageSize,
     CORE.atoms.totalCount,
+    DG.currentPage,
+    DG.pageSize,
+    CORE.atoms.limit,
+    CORE.mainGate,
     DG.pageControl
 );
 injected(customPaginationAtom, CORE.mainGate);
