@@ -342,6 +342,13 @@
                         <attributeType name="Integer" />
                     </attributeTypes>
                 </property>
+                <property key="loadedRowsValue" type="attribute" required="false">
+                    <caption>Loaded rows</caption>
+                    <description>Number of rows currently loaded (virtual scrolling read-only)</description>
+                    <attributeTypes>
+                        <attributeType name="Integer" />
+                    </attributeTypes>
+                </property>
             </propertyGroup>
             <propertyGroup caption="Appearance">
                 <property key="showEmptyPlaceholder" type="enumeration" defaultValue="none">
