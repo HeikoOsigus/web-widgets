@@ -1,4 +1,4 @@
-import { observable, computed, runInAction } from "mobx";
+import { computed, observable, runInAction } from "mobx";
 import { DynamicPaginationFeature } from "../DynamicPagination.feature";
 import { PaginationConfig } from "../pagination.config";
 import { EditableValueBuilder } from "@mendix/widget-plugin-test-utils";
@@ -7,7 +7,7 @@ import { GridPageControl } from "../GridPageControl";
 import { Big } from "big.js";
 
 // helper to create a simple computed atom along with a setter
-function boxAtom(initial: number) {
+function boxAtom(initial: number): { atom: any; set: (v: number) => void } {
     const box = observable.box(initial);
     return {
         atom: computed(() => box.get()),

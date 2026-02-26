@@ -1,9 +1,9 @@
 import {
     ComputedAtom,
+    DerivedPropsGate,
     disposeBatch,
     SetupComponent,
-    SetupComponentHost,
-    DerivedPropsGate
+    SetupComponentHost
 } from "@mendix/widget-plugin-mobx-kit/main";
 import { autorun, reaction } from "mobx";
 import { Big } from "big.js";

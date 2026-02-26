@@ -42,6 +42,6 @@ describe("PageControlService", () => {
     });
 
     it("skips write when totalCountValue is missing or readOnly", () => {
-        service.setTotalCount(5); // nothing should throw
+        expect(() => service.setTotalCount(5)).not.toThrow(); // nothing should throw
     });
 });
