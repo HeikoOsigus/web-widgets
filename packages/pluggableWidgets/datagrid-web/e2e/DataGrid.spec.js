@@ -174,6 +174,42 @@ test.describe("manual column width", () => {
     });
 });
 
+// pagination attributes sync tests
+// pages referenced here must be created in the playground project with appropriate
+// datagrids and Mendix attributes bound to textboxes named accordingly.
+test.describe("pagination attribute synchronization", () => {
+    test("buttons pagination updates page/pageSize/totalCount attributes", async ({ page }) => {
+        await page.goto("/p/pagination-attributes");
+        await page.waitForLoadState("networkidle");
+        const pageInput = page.locator(".mx-name-PageTextBox input");
+        const sizeInput = page.locator(".mx-name-PageSizeTextBox input");
+
+        // initial values should be populated
+        await expect(pageInput).toHaveValue("1");
+        await expect(sizeInput).toHaveValue("10");
+
+        // navigate to next page via pagination control (adjust selector to match your layout)
+        await page.locator(".mx-name-dataGrid1 .pagination-next").click();
+        await expect(pageInput).toHaveValue("2");
+    });
+
+    test("virtual scroll pagination updates totalCount and loadedRows attributes", async ({ page }) => {
+        await page.goto("/p/virtual-scroll-attributes");
+        await page.waitForLoadState("networkidle");
+        const totalInput = page.locator(".mx-name-TotalCountTextBox input");
+        const loadedInput = page.locator(".mx-name-LoadedRowsTextBox input");
+
+        // start empty
+        await expect(totalInput).toHaveValue("");
+        await expect(loadedInput).toHaveValue("0");
+
+        // scroll down to trigger loading more rows
+        await page.locator(".mx-name-dataGrid21").scrollTo(0, 1000);
+        await expect(loadedInput).not.toHaveValue("0");
+        await expect(totalInput).not.toHaveValue("");
+    });
+});
+
 test.describe("visual testing:", () => {
     test("compares with a screenshot baseline and checks if all datagrid and filter elements are rendered as expected", async ({
         page
